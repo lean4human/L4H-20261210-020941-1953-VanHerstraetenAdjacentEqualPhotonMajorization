@@ -24,6 +24,30 @@
           "value": "本题考察第 V 节所引纠缠熵的单调性，能否加强为每一步相邻光子添加对应的完整约化态谱之间的主序关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The frozen statement explicitly includes k=0 and lambda=0, uses 0^0=1, and requires lambda<1. The adjacent successor is Lean natural addition k+1, so no endpoint is omitted.",
+        "correspondence": {
+          "conclusion": "For each such k and lambda, photonPairSpectrum k lambda majorizes photonPairSpectrum (k+1) lambda.",
+          "correspondence": "The Lean definitions encode the binomial-square weights, their normalization, the two spectra, and the Section I matrix relation with the same orientation p to q.",
+          "definitions": "Appendix D Eq. (D2) gives q_n^(k,k)(lambda)=lambda^n binom(n+k,k)^2/N_kk(lambda), with N_kk the matching infinite series.",
+          "hypotheses": "The target uses k in N, a real lambda satisfying 0 <= lambda < 1, the same lambda on both spectra, and 0^0=1 at lambda=0.",
+          "reviewer": "site-review-rygr5UOGHHI89A1MLrazwlu_8joVyiaKftARpd71Wgs",
+          "scope": "This review covers the adjacent equal-addition chain. The comparison with a fixed left index k=1 and the coefficient conjecture are separate problems.",
+          "source_statement": "Section V proposes that the equal-addition state for k majorize the state for k+1, with k in N. Section II supplies the parameter range of lambda. Section V reports forward failure for k=8 and lambda=0.015."
+        },
+        "dependencies": "The source is arXiv:2312.02066v2, Section I for majorization, Section II for lambda=tanh^2 r and the normalized partial trace, Section V for the adjacent proposal and numerical report, and Appendix D Eq. (D2) for the spectrum formula. The KaTeX 0.19.1 replay covers both locales, with every recorded inline and display formula carrying an empty warning list.",
+        "domains": "The paper uses probability vectors indexed by N and real lambda in [0,1). Lean uses Nat indices and Real-valued functions, with HasSum for the infinite normalization and matrix rows and columns.",
+        "evidence": {
+          "audit_sha256": "fac7036ad9d8c7ec41581c2b95f69ca3801be49e91153ae5e4b8866fad52100a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4252406907c6464d8aa59881c48479d2c6fc1fe2c42353bf4779425185648029"
+        },
+        "nonvacuity": "For lambda=0 the spectrum is concentrated at n=0. For 0<lambda<1 the ratio of successive weights tends to lambda, and the n=0 weight is 1. Thus the denominator is finite and positive on the entire domain.",
+        "preparer": "site-publication-fe351188ccf797b59a7a292244da581b42e33f1d",
+        "reviewer": "site-review-rygr5UOGHHI89A1MLrazwlu_8joVyiaKftARpd71Wgs",
+        "source_sha256": "a792816b20edcfafc9d9bec59d993bcc840feb39c93c367766e7784ae1f76b97",
+        "target_digest": "65aa339e3a703975e3d1c15e45630554462e8ab4057de09b059f260c426567c3"
+      },
       "source": {
         "authors": [
           "Zacharie Van Herstraeten",
@@ -37,7 +61,7 @@
         "revision": "fe351188ccf797b59a7a292244da581b42e33f1d",
         "sha256": "a792816b20edcfafc9d9bec59d993bcc840feb39c93c367766e7784ae1f76b97"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "65aa339e3a703975e3d1c15e45630554462e8ab4057de09b059f260c426567c3"
     }
   }

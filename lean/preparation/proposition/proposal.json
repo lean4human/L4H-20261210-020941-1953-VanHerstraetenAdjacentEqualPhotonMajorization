@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $k\\in\\mathbb{N}$ and $0\\le\\lambda<1$, let $\\hat{\\sigma}^{k,k}_{\\lambda}$ be the single-mode reduced state obtained by adding exactly $k$ photons to each mode of a two-mode squeezed vacuum with parameter $\\lambda$, normalizing the resulting state and tracing out the second mode.\n\nDetermine whether the adjacent majorization chain suggested by Van Herstraeten, Cerf, Guha and Gagatsos in Section V holds for every allowed pair of parameters.\n\n$$\n\\hat{\\sigma}^{k,k}_{\\lambda}\\succ\\hat{\\sigma}^{k+1,k+1}_{\\lambda}\n\\quad(k\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$",
+      "id": "adjacent-universal-quantifier",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (lam : ℝ), 0 ≤ lam → lam < 1 →\n    photonPairMajorizes (photonPairSpectrum k lam) (photonPairSpectrum (k + 1) lam)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q_n^{(k,k)}(\\lambda)\n=\\frac{\\lambda^n\\binom{n+k}{k}^{2}}{N_{kk}(\\lambda)},\n\\qquad\nN_{kk}(\\lambda)=\\sum_{m=0}^{\\infty}\\lambda^m\\binom{m+k}{k}^{2},\n\\qquad n\\in\\mathbb{N}.",
+      "id": "spectrum-definition",
+      "lean_fragment": "noncomputable def photonPairWeight (k : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  lam ^ n * ((n + k).choose k : ℝ) ^ 2\n\nnoncomputable def photonPairNormalization (k : ℕ) (lam : ℝ) : ℝ :=\n  ∑' n : ℕ, photonPairWeight k lam n\n\n/-- The spectrum after adding k photons to each mode of the TMSV. -/\nnoncomputable def photonPairSpectrum (k : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  photonPairWeight k lam n / photonPairNormalization k lam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{ij}\\ge0,\\qquad\n\\sum_{i=0}^{\\infty}D_{ij}=1,\\qquad\n\\sum_{j=0}^{\\infty}D_{ij}\\le1,\\qquad\nq_i=\\sum_{j=0}^{\\infty}D_{ij}p_j.",
+      "id": "majorization-matrix",
+      "lean_fragment": "def photonPairMajorizes (p q : ℕ → ℝ) : Prop :=\n  (∀ n : ℕ, 0 ≤ p n) ∧ HasSum p 1 ∧\n  (∀ n : ℕ, 0 ≤ q n) ∧ HasSum q 1 ∧\n  ∃ D : ℕ → ℕ → ℝ,\n    (∀ i j : ℕ, 0 ≤ D i j) ∧\n    (∀ j : ℕ, HasSum (fun i : ℕ => D i j) 1) ∧\n    (∀ i : ℕ, ∃ r : ℝ, HasSum (fun j : ℕ => D i j) r ∧ r ≤ 1) ∧\n    (∀ i : ℕ, HasSum (fun j : ℕ => D i j * p j) (q i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors report a numerical counterexample in the forward direction at $k=8$ and $\\lambda=0.015$.\n\n$$\n\\hat{\\sigma}^{8,8}_{0.015}\\nsucc\\hat{\\sigma}^{9,9}_{0.015}.\n$$",
+      "id": "reported-forward-failure",
+      "lean_fragment": "  ∀ (k : ℕ) (lam : ℝ), 0 ≤ lam → lam < 1 →\n    photonPairMajorizes (photonPairSpectrum k lam) (photonPairSpectrum (k + 1) lam)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\hat{\\sigma}^{k,k}_{\\lambda}\\succ\\hat{\\sigma}^{k+1,k+1}_{\\lambda}\n\\quad(k\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$",
+      "id": "bilingual-katex-render",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (lam : ℝ), 0 ≤ lam → lam < 1 →\n    photonPairMajorizes (photonPairSpectrum k lam) (photonPairSpectrum (k + 1) lam)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe351188ccf797b59a7a292244da581b42e33f1d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen question asks for an exact determination of the universal adjacent comparison and records the numerical forward failure reported at k=8 and lambda=0.015.",
+      "credit": "Van Herstraeten, Cerf, Guha, and Gagatsos proposed the adjacent comparison and reported the numerical failure in Section V. They credit Ref. [17] with the preceding observation about entropy monotonicity.",
+      "motivation": "The paper separates monotonicity of entanglement entropy from the stronger question of majorization between the complete reduced-state spectra at adjacent equal photon additions.",
+      "statement": "For $k\\in\\mathbb{N}$ and $0\\le\\lambda<1$, let $\\hat{\\sigma}^{k,k}_{\\lambda}$ be the single-mode reduced state obtained by adding exactly $k$ photons to each mode of a two-mode squeezed vacuum with parameter $\\lambda$, normalizing the resulting state and tracing out the second mode.\n\nDetermine whether the adjacent majorization chain suggested by Van Herstraeten, Cerf, Guha and Gagatsos in Section V holds for every allowed pair of parameters.\n\n$$\n\\hat{\\sigma}^{k,k}_{\\lambda}\\succ\\hat{\\sigma}^{k+1,k+1}_{\\lambda}\n\\quad(k\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$\n\nThe authors report a numerical counterexample in the forward direction at $k=8$ and $\\lambda=0.015$.\n\n$$\n\\hat{\\sigma}^{8,8}_{0.015}\\nsucc\\hat{\\sigma}^{9,9}_{0.015}.\n$$\n\nThe paragraph reports the outcome of the numerical comparison. An exact decision requires a mathematical argument.",
+      "title": "Adjacent majorization for equal photon addition to both modes"
+    },
+    "zh": {
+      "contribution": "冻结题目保留相邻比较的精确全称量词，并记录作者报告的 k=8、lambda=0.015 正向数值失败，要求用严格数学论证作出判定。",
+      "credit": "Van Herstraeten、Cerf、Guha 与 Gagatsos 在第 V 节提出相邻比较并报告正向数值失败。前一句所述纠缠熵单调性归于文献 [17]。",
+      "motivation": "论文将纠缠熵单调性与更强的完整约化态谱相邻主序问题区分开来，本题核对后者。",
+      "statement": "对 $k\\in\\mathbb{N}$ 和 $0\\le\\lambda<1$，将压缩参数为 $\\lambda$ 的双模压缩真空态的两个模式各添加恰好 $k$ 个光子。将所得态归一化，再对第二个模式取偏迹，记所得单模约化态为 $\\hat{\\sigma}^{k,k}_{\\lambda}$。\n\n判定 Van Herstraeten、Cerf、Guha 与 Gagatsos 在第 V 节提出的相邻主序链是否成立。\n\n$$\n\\hat{\\sigma}^{k,k}_{\\lambda}\\succ\\hat{\\sigma}^{k+1,k+1}_{\\lambda}\n\\quad(k\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$\n\n作者报告了 $k=8$、$\\lambda=0.015$ 时正向主序失败的数值反例。\n\n$$\n\\hat{\\sigma}^{8,8}_{0.015}\\nsucc\\hat{\\sigma}^{9,9}_{0.015}.\n$$\n\n该段记载了数值比较的结果。精确判定上述全称命题需要数学论证。",
+      "title": "双模等量光子添加的相邻主序链"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020941-1953-VanHerstraetenAdjacentEqualPhotonMajorization",
+  "review_scope": {
+    "boundary_cases": "The frozen statement explicitly includes k=0 and lambda=0, uses 0^0=1, and requires lambda<1. The adjacent successor is Lean natural addition k+1, so no endpoint is omitted.",
+    "correspondence": {
+      "conclusion": "For each such k and lambda, photonPairSpectrum k lambda majorizes photonPairSpectrum (k+1) lambda.",
+      "correspondence": "The Lean definitions encode the binomial-square weights, their normalization, the two spectra, and the Section I matrix relation with the same orientation p to q.",
+      "definitions": "Appendix D Eq. (D2) gives q_n^(k,k)(lambda)=lambda^n binom(n+k,k)^2/N_kk(lambda), with N_kk the matching infinite series.",
+      "hypotheses": "The target uses k in N, a real lambda satisfying 0 <= lambda < 1, the same lambda on both spectra, and 0^0=1 at lambda=0.",
+      "reviewer": "site-review-rygr5UOGHHI89A1MLrazwlu_8joVyiaKftARpd71Wgs",
+      "scope": "This review covers the adjacent equal-addition chain. The comparison with a fixed left index k=1 and the coefficient conjecture are separate problems.",
+      "source_statement": "Section V proposes that the equal-addition state for k majorize the state for k+1, with k in N. Section II supplies the parameter range of lambda. Section V reports forward failure for k=8 and lambda=0.015."
+    },
+    "dependencies": "The source is arXiv:2312.02066v2, Section I for majorization, Section II for lambda=tanh^2 r and the normalized partial trace, Section V for the adjacent proposal and numerical report, and Appendix D Eq. (D2) for the spectrum formula. The KaTeX 0.19.1 replay covers both locales, with every recorded inline and display formula carrying an empty warning list.",
+    "domains": "The paper uses probability vectors indexed by N and real lambda in [0,1). Lean uses Nat indices and Real-valued functions, with HasSum for the infinite normalization and matrix rows and columns.",
+    "nonvacuity": "For lambda=0 the spectrum is concentrated at n=0. For 0<lambda<1 the ratio of successive weights tends to lambda, and the n=0 weight is 1. Thus the denominator is finite and positive on the entire domain.",
+    "preparer": "site-publication-fe351188ccf797b59a7a292244da581b42e33f1d",
+    "reviewer": "site-review-rygr5UOGHHI89A1MLrazwlu_8joVyiaKftARpd71Wgs",
+    "source_sha256": "a792816b20edcfafc9d9bec59d993bcc840feb39c93c367766e7784ae1f76b97",
+    "target_digest": "65aa339e3a703975e3d1c15e45630554462e8ab4057de09b059f260c426567c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zacharie Van Herstraeten",
+      "Nicolas J. Cerf",
+      "Saikat Guha",
+      "Christos N. Gagatsos"
+    ],
+    "locator": "Section V, p. 11, right column, paper.txt lines 775–783. In the paragraph beginning “In Ref. [17], it is observed”, Van Herstraeten et al. suggest the adjacent chain after citing Ref. [17] for entropy monotonicity. They report that the forward relation fails at k = 8 and λ = 0.015.",
+    "path": "README.md",
+    "prior_credit": "Van Herstraeten, Cerf, Guha and Gagatsos proposed the adjacent comparison and reported the numerical failure of the forward relation at k = 8 and λ = 0.015 in Section V. They attributed the preceding entanglement-entropy monotonicity observation to Ref. [17]. The paragraph supplies no mathematical derivation or certified numerical bounds for the reported failure.",
+    "revision": "fe351188ccf797b59a7a292244da581b42e33f1d",
+    "sha256": "a792816b20edcfafc9d9bec59d993bcc840feb39c93c367766e7784ae1f76b97"
+  },
+  "source_digest": "a792816b20edcfafc9d9bec59d993bcc840feb39c93c367766e7784ae1f76b97",
+  "sources": {
+    "README.md": {
+      "sha256": "a792816b20edcfafc9d9bec59d993bcc840feb39c93c367766e7784ae1f76b97"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The unnormalized reduced-state eigenvalues in Appendix D, Eq. (D2). -/\nnoncomputable def photonPairWeight (k : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  lam ^ n * ((n + k).choose k : ℝ) ^ 2\n\nnoncomputable def photonPairNormalization (k : ℕ) (lam : ℝ) : ℝ :=\n  ∑' n : ℕ, photonPairWeight k lam n\n\n/-- The spectrum after adding k photons to each mode of the TMSV. -/\nnoncomputable def photonPairSpectrum (k : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  photonPairWeight k lam n / photonPairNormalization k lam\n\n/-- Section I's majorization relation, with the matrix acting on p to produce q. -/\ndef photonPairMajorizes (p q : ℕ → ℝ) : Prop :=\n  (∀ n : ℕ, 0 ≤ p n) ∧ HasSum p 1 ∧\n  (∀ n : ℕ, 0 ≤ q n) ∧ HasSum q 1 ∧\n  ∃ D : ℕ → ℕ → ℝ,\n    (∀ i j : ℕ, 0 ≤ D i j) ∧\n    (∀ j : ℕ, HasSum (fun i : ℕ => D i j) 1) ∧\n    (∀ i : ℕ, ∃ r : ℝ, HasSum (fun j : ℕ => D i j) r ∧ r ≤ 1) ∧\n    (∀ i : ℕ, HasSum (fun j : ℕ => D i j * p j) (q i))\n\n/-- The proposed adjacent majorization chain in Section V. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (lam : ℝ), 0 ≤ lam → lam < 1 →\n    photonPairMajorizes (photonPairSpectrum k lam) (photonPairSpectrum (k + 1) lam)\n",
+    "state": "preparing",
+    "target_digest": "65aa339e3a703975e3d1c15e45630554462e8ab4057de09b059f260c426567c3"
+  },
+  "target_id": "proposition"
+}
