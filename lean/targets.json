@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020941-1953-VanHerstraetenAdjacentEqualPhotonMajorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $k\\in\\mathbb{N}$ and $0\\le\\lambda<1$, let $\\hat{\\sigma}^{k,k}_{\\lambda}$ be the single-mode reduced state obtained by adding exactly $k$ photons to each mode of a two-mode squeezed vacuum with parameter $\\lambda$, normalizing the resulting state and tracing out the second mode.\n\nDetermine whether the adjacent majorization chain suggested by Van Herstraeten, Cerf, Guha and Gagatsos in Section V holds for every allowed pair of parameters.\n\n$$\n\\hat{\\sigma}^{k,k}_{\\lambda}\\succ\\hat{\\sigma}^{k+1,k+1}_{\\lambda}\n\\quad(k\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$\n\nThe authors report a numerical counterexample in the forward direction at $k=8$ and $\\lambda=0.015$.\n\n$$\n\\hat{\\sigma}^{8,8}_{0.015}\\nsucc\\hat{\\sigma}^{9,9}_{0.015}.\n$$\n\nThe paragraph reports the outcome of the numerical comparison. An exact decision requires a mathematical argument.",
+          "title": "Adjacent majorization for equal photon addition to both modes",
+          "value": "The question asks whether the monotonicity of entanglement entropy cited in Section V extends to majorization of the complete reduced-state spectra at every adjacent step."
+        },
+        "zh": {
+          "statement": "对 $k\\in\\mathbb{N}$ 和 $0\\le\\lambda<1$，将压缩参数为 $\\lambda$ 的双模压缩真空态的两个模式各添加恰好 $k$ 个光子。将所得态归一化，再对第二个模式取偏迹，记所得单模约化态为 $\\hat{\\sigma}^{k,k}_{\\lambda}$。\n\n判定 Van Herstraeten、Cerf、Guha 与 Gagatsos 在第 V 节提出的相邻主序链是否成立。\n\n$$\n\\hat{\\sigma}^{k,k}_{\\lambda}\\succ\\hat{\\sigma}^{k+1,k+1}_{\\lambda}\n\\quad(k\\in\\mathbb{N},\\ 0\\le\\lambda<1).\n$$\n\n作者报告了 $k=8$、$\\lambda=0.015$ 时正向主序失败的数值反例。\n\n$$\n\\hat{\\sigma}^{8,8}_{0.015}\\nsucc\\hat{\\sigma}^{9,9}_{0.015}.\n$$\n\n该段记载了数值比较的结果。精确判定上述全称命题需要数学论证。",
+          "title": "双模等量光子添加的相邻主序链",
+          "value": "本题考察第 V 节所引纠缠熵的单调性，能否加强为每一步相邻光子添加对应的完整约化态谱之间的主序关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zacharie Van Herstraeten",
+          "Nicolas J. Cerf",
+          "Saikat Guha",
+          "Christos N. Gagatsos"
+        ],
+        "locator": "Section V, p. 11, right column, paper.txt lines 775–783. In the paragraph beginning “In Ref. [17], it is observed”, Van Herstraeten et al. suggest the adjacent chain after citing Ref. [17] for entropy monotonicity. They report that the forward relation fails at k = 8 and λ = 0.015.",
+        "path": "README.md",
+        "prior_credit": "Van Herstraeten, Cerf, Guha and Gagatsos proposed the adjacent comparison and reported the numerical failure of the forward relation at k = 8 and λ = 0.015 in Section V. They attributed the preceding entanglement-entropy monotonicity observation to Ref. [17]. The paragraph supplies no mathematical derivation or certified numerical bounds for the reported failure.",
+        "revision": "fe351188ccf797b59a7a292244da581b42e33f1d",
+        "sha256": "a792816b20edcfafc9d9bec59d993bcc840feb39c93c367766e7784ae1f76b97"
+      },
+      "state": "preparing",
+      "target_digest": "65aa339e3a703975e3d1c15e45630554462e8ab4057de09b059f260c426567c3"
+    }
+  }
 }
