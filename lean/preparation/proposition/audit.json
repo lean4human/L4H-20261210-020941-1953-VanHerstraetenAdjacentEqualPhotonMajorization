@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean quantifiers include k=0 and lambda=0. The strict upper bound on lam excludes lambda=1, which no finite nonnegative r attains.",
+      "clause": "adjacent-universal-quantifier",
+      "conclusion": "The ordered arguments of photonPairMajorizes are the k spectrum and then the k+1 spectrum. This encodes the source's proposed direction at every adjacent step.",
+      "definitions": "Section II Eq. (3) describes the normalized two-mode output and its one-mode partial trace. Appendix D gives the eigenvalues used by photonPairSpectrum for the equal-addition case.",
+      "dependencies": "The direction and natural index come from Section V on page 11, right column, lines 775–783. Section II supplies the parameter range, normalized state and partial trace.",
+      "hypotheses": "The two calls in the Lean target take the same lam, as do the displayed states in the README. The frozen natural-number convention starts at zero.",
+      "nonvacuity": "The domain includes lambda=0, where both spectra are point masses and the identity matrix witnesses majorization. The reported pair k=8 and lambda=0.015 lies inside the positive part of the domain.",
+      "quantifiers": "Section V specifies every k in N for the proposed adjacent chain. Section II gives lambda=tanh squared r with r nonnegative, so the frozen statement and Lean quantify real lambda in [0,1).",
+      "scope_and_credit": "Van Herstraeten, Cerf, Guha, and Gagatsos propose the adjacent chain after citing Ref. [17] for entropy monotonicity. The adjacent target has a varying left index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=0 weight is 1 for all allowed lambda, including lambda=0 where every positive-index term vanishes. For k=0 the normalized spectrum is geometric.",
+      "clause": "spectrum-definition",
+      "conclusion": "photonPairSpectrum divides each weight by that normalization, so its output component is precisely the q_n of Eq. (D2) for the common lambda.",
+      "definitions": "photonPairWeight implements lambda to the power n times the square of the natural binomial coefficient cast to Real. photonPairNormalization takes the infinite sum of exactly those weights.",
+      "dependencies": "Appendix D at page 14, lines 932–956 gives the eigenvalue expansion in Eq. (D1), the binomial-square formula in Eq. (D2), and the normalization immediately below it.",
+      "hypotheses": "On 0<lambda<1 the ratio of successive weights is lambda times the square of (n+k+1)/(n+1), with limit lambda. The weights are summable, and the formula at lambda=0 is covered by natural powers.",
+      "nonvacuity": "The n=0 weight gives a strictly positive normalization, and summability gives a finite normalization. Thus the Lean division represents the paper's probability vector throughout the target domain.",
+      "quantifiers": "The spectral component is indexed by arbitrary n in N for each k in N and allowed real lambda. Lean sums over a separate natural index in photonPairNormalization.",
+      "scope_and_credit": "The spectral formula is due to the paper authors. The formalization uses their equal-addition spectrum as input to the adjacent comparison in Section V.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound r ≤ 1 permits equality at one. Since each D i j is nonnegative, the row sum r is nonnegative, so a row of sum zero is permitted as in the source.",
+      "clause": "majorization-matrix",
+      "conclusion": "The last HasSum sums D i j times p j over j and has value q i. Consequently the witness sends p to q in the same direction as Section I's q = Dp.",
+      "definitions": "Lean requires nonnegative p and q with HasSum p 1 and HasSum q 1. Its four witness conditions express entry nonnegativity, column sum one, row sum at most one, and the action of D on p.",
+      "dependencies": "Section I, page 2, lines 121–132 defines the relation for infinite probability vectors. The corrected README excerpt and complete photonPairMajorizes definition present the four matrix conditions in the same order.",
+      "hypotheses": "The matrix in the frozen text acts on probability vectors indexed by N. Each HasSum in the Lean fragment specifies convergence to the real value required by the corresponding equation or bound.",
+      "nonvacuity": "For any probability vector p the identity matrix supplies the witness for p majorizing itself, with each row and column summing to one. This realizes the README's equality case.",
+      "quantifiers": "The probability-vector assumptions quantify over all n and the real witness D is indexed by every pair i,j in N. Each column, row, and coordinate equation ranges over the displayed indices.",
+      "scope_and_credit": "The witness is the column-stochastic matrix in the paper authors' definition, which includes a weak row bound. The definition applies to the states through their eigenvalue vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=8 is an interior natural index, and lambda=0.015 is strictly between zero and one, so the report does not alter the endpoint conventions.",
+      "clause": "reported-forward-failure",
+      "conclusion": "The report states failure of the forward comparison from the 8 spectrum to the 9 spectrum. This is the direction of the instantiated Lean obligation, whose exact negation would require mathematical evidence.",
+      "definitions": "The notation sigma^(8,8) and sigma^(9,9) refers to the same reduced-state construction and common lambda used by the adjacent target.",
+      "dependencies": "Section V, page 11, right column, lines 781–783 gives the 8-to-9 failure at lambda=0.015. The frozen README records it as a numerical report and asks for an exact decision.",
+      "hypotheses": "The paper gives lambda=0.015 for the comparison. This parameter is in [0,1) and is shared by the two spectra, as in the Lean obligation.",
+      "nonvacuity": "The reported failure identifies an interior instance of the universal obligation that can be tested with the paper's spectrum. The paragraph supplies the result of the numerical comparison.",
+      "quantifiers": "The report instantiates the universal Lean target at k=8 and lam=0.015, giving the adjacent indices 8 and 9 at a shared parameter.",
+      "scope_and_credit": "Van Herstraeten, Cerf, Guha, and Gagatsos give the numerical report in Section V. The frozen statement asks for an exact decision and credits the report to those authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The display retains the weak lower and strict upper lambda bounds. The separate 0^0=1 inline formula and N starting at zero preserve both zero cases.",
+      "clause": "bilingual-katex-render",
+      "conclusion": "The displayed relation has the k spectrum on the left and k+1 on the right in both locales. The repeated failure display has 8 on the left and 9 on the right, matching the reported forward direction.",
+      "definitions": "Both locales have byte-identical displays for the spectrum, normalization and four matrix conditions. These formulas agree with the definitions used by the target.",
+      "dependencies": "The decoded publication response matches the request in both languages. The archived KaTeX 0.19.1 record matches every formula and its display mode, with nine statement formulas and fourteen assumptions formulas per locale and all warning arrays empty.",
+      "hypotheses": "Both decoded assumption fields specify N starting at zero, the parameterization lambda=tanh squared r, r nonnegative, and the convention for zero to the zeroth power at lambda=0.",
+      "nonvacuity": "Each locale has two statement displays and two assumptions displays, covering the adjacent claim, numerical report, spectral definition and matrix equations. All occur in the archived render records.",
+      "quantifiers": "The displayed relation in both decoded locales uses the same k and lambda constraints as the exact README excerpt. Lean binds k in N and lam in Real with 0 ≤ lam and lam < 1.",
+      "scope_and_credit": "This row verifies that both languages present the same frozen target and authors' numerical report, while the cited paper supplies their mathematical provenance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4252406907c6464d8aa59881c48479d2c6fc1fe2c42353bf4779425185648029",
+  "repository": "lean4human/L4H-20261210-020941-1953-VanHerstraetenAdjacentEqualPhotonMajorization",
+  "reviewer_operation": "site-review-rygr5UOGHHI89A1MLrazwlu_8joVyiaKftARpd71Wgs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and decoded English and Chinese statement and assumptions were checked against Section V at page 11, right column, lines 775–783, the parameter and reduced state in Section II, the binomial-square spectrum in Appendix D Eq. (D2), and the matrix definition in Section I. The five audit rows cover the universal claim, its spectrum and matrix definitions, the reported numerical instance, and the bilingual display of the target. Each excerpt and Lean fragment is a contiguous substring of the frozen README and Target.lean respectively. Each locale has nine statement formulas and fourteen assumptions formulas. Their decoded LaTeX matches the archived KaTeX 0.19.1 replay, with empty warnings throughout.",
+  "source_digest": "a792816b20edcfafc9d9bec59d993bcc840feb39c93c367766e7784ae1f76b97",
+  "target_id": "proposition"
+}
